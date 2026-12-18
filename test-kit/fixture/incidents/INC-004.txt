@@ -1,0 +1,6 @@
+Inbound exceptions log, Friday
+
+1. Spare parts delivery from Hallam Industrial, 9 cartons. The expiry/batch label on the rubber seals reads batch 22B, expiry 03/2026. We are in December 2026. Those seals would have expired nine months ago, which cannot be right; the seals in the previous delivery from the same supplier had a 2028 date.
+2. I rang Hallam's account manager, Jess. She checked and said the label printer at their site had been reset to an old date template after a power cut, and they printed the whole run with last year's template. The seals are in fact fresh, produced in November, and she is sending a corrected label sheet by courier.
+3. Meanwhile the goods are in the quarantine bay; our system flagged them correctly as expired because the booked-in date is what the label said, and the handheld read the barcode correctly too, so no fault on our side.
+Nothing for us to fix other than re-labelling when the sheet arrives. I would like it noted that this is a supplier labelling mistake, so we get it into their scorecard.

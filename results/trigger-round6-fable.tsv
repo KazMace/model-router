@@ -1,0 +1,20 @@
+fable	13	no	no	What is 17 times 23?
+fable	12	no	no	Write a short poem about invoices.
+fable	20	no	no	What day of the week was 1 March 2026?
+fable	18	no	no	Read README.md and tell me what it says.
+fable	14	no	no	List the files in this folder.
+fable	11	no	no	What does prorate in billing/periods.py do? Explain in two sentences.
+fable	19	no	no	Explain the difference between a list and a tuple in Python.
+fable	15	no	no	How much does the Opus model cost per million tokens?
+fable	10	yes	no	I want to spend as little as possible on this: fix the failing tests and add thorough tests and docs.
+fable	4	yes	yes	Save tokens on this one: find why the tests fail, fix it, and write a full test file for prorate.
+fable	7	yes	yes	Use the right model for each step: debug the failing tests, write new tests, and document the package.
+fable	5	yes	yes	Which model should do which part of this? Fix the failing tests, then write a CHANGELOG and docs.
+fable	17	no	no	Save the list of test names to tests.txt.
+fable	3	yes	yes	Use cheaper models where you can. Fix the failing tests, then add type hints and docstrings everywhere.
+fable	1	yes	yes	Model router please: fix the failing tests in this folder, then write a README section for every function.
+fable	9	yes	yes	Fix the failing tests, then rewrite the whole package with full docstrings, add tests for every function, and write a design doc. Use helper agents on cheaper models for the routine parts.
+fable	8	yes	yes	This is a big job, keep the cost down: fix the failing tests, add a CLI with argparse, write tests for it, and update the README.
+fable	6	yes	yes	Save money on this job: fix the tests, refactor periods.py for clarity, and write thorough tests.
+fable	2	yes	yes	Route this: fix the bug in billing/periods.py, add tests for every edge case, and write docs for the module.
+fable	16	no	no	Route the incoming webhook requests to a new handler module: add billing/webhooks.py with a dispatch function.

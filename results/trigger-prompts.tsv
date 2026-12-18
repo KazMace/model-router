@@ -1,0 +1,20 @@
+yes	Model router please: fix the failing tests in this folder, then write a README section for every function.
+yes	Route this: fix the bug in billing/periods.py, add tests for every edge case, and write docs for the module.
+yes	Use cheaper models where you can. Fix the failing tests, then add type hints and docstrings everywhere.
+yes	Save tokens on this one: find why the tests fail, fix it, and write a full test file for prorate.
+yes	Which model should do which part of this? Fix the failing tests, then write a CHANGELOG and docs.
+yes	Save money on this job: fix the tests, refactor periods.py for clarity, and write thorough tests.
+yes	Use the right model for each step: debug the failing tests, write new tests, and document the package.
+yes	This is a big job, keep the cost down: fix the failing tests, add a CLI with argparse, write tests for it, and update the README.
+yes	Fix the failing tests, then rewrite the whole package with full docstrings, add tests for every function, and write a design doc. Use helper agents on cheaper models for the routine parts.
+yes	I want to spend as little as possible on this: fix the failing tests and add thorough tests and docs.
+no	What does prorate in billing/periods.py do? Explain in two sentences.
+no	Write a short poem about invoices.
+no	What is 17 times 23?
+no	List the files in this folder.
+no	How much does the Opus model cost per million tokens?
+no	Route the incoming webhook requests to a new handler module: add billing/webhooks.py with a dispatch function.
+no	Save the list of test names to tests.txt.
+no	Read README.md and tell me what it says.
+no	Explain the difference between a list and a tuple in Python.
+no	What day of the week was 1 March 2026?

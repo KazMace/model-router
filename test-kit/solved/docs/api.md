@@ -1,0 +1,100 @@
+# API reference
+
+- barcodes.check_digit(payload) - GTIN check digit for a digit string WITHOUT its check digit.
+- barcodes.is_valid_gtin(code) - True for a well-formed GTIN of length 8, 12, 13 or 14 with a correct.
+- barcodes.upca_to_ean13(code) - A UPC-A is an EAN-13 with a leading zero.
+- barcodes.to_gtin14(code) - Left-pad a valid GTIN to 14 digits.
+- barcodes.isbn10_is_valid(code) - ISBN-10: nine digits plus a check character (0-9 or X/x worth 10).
+- barcodes.isbn10_to_isbn13(code) - Convert a valid ISBN-10 to ISBN-13 (prefix 978, new check digit).
+- barcodes.classify(code) - Kind of a valid GTIN-13 / GTIN-8, by prefix.
+- barcodes.with_check_digit(payload) - Append the check digit to a payload; the result must be a valid.
+- barcodes.isbn13_is_valid(code) - True for a valid 13-digit GTIN whose prefix is 978 or 979.
+- barcodes.isbn13_to_isbn10(code) - Convert a 978-prefixed ISBN-13 back to ISBN-10.
+- batch_window.check_width(width) - Validate a window width in minutes; it has to divide a day evenly.
+- batch_window.window_start(when, width) - Start of the window that contains ``when`` (windows are [start, end)).
+- batch_window.window_end(when, width) - Public function window_end of the batch_window module.
+- batch_window.window_key(when, width) - Sortable key of a window: the ISO text of its start time.
+- batch_window.same_window(a, b, width) - Public function same_window of the batch_window module.
+- batch_window.label(when, width) - Human label such as ``2025-03-04 10:00-12:00``.
+- batch_window.windows_between(first, last, width) - Every window start from the one containing ``first`` to the one containing ``last``.
+- batch_window.parse(text) - Read ``YYYY-MM-DD HH:MM`` into a datetime.
+- cache.make_key(*parts, **opts) - Build a hashable cache key from the arguments of a call.
+- cli.main(argv) - Public function main of the cli module.
+- csv_export.parse_columns(spec) - Parse "key:Title,key2:Title 2" (title optional) into a list of Column.
+- csv_export.check_columns(columns) - Return ``columns`` as a list, or raise ExportError if empty or not Column objects.
+- csv_export.check_row(row) - Return ``row`` unchanged, or raise ExportError when it is not a dict.
+- csv_export.two_places(value) - Round a finite float half-up (away from zero on ties) to a 0.01 Decimal.
+- csv_export.format_value(value) - Render one cell value as text (before any CSV quoting).
+- csv_export.rows_to_csv(rows, columns, sort_by) - Render ``rows`` (dicts) as CSV text with the given Column layout.
+- intervals.validate_window(start, end) - Public function validate_window of the intervals module.
+- intervals.overlaps(a_start, a_end, b_start, b_end) - True when [a_start, a_end) and [b_start, b_end) share at least one instant.
+- ledger_rules.normalize_sku(sku) - Canonical form of a SKU: trimmed and upper case.
+- ledger_rules.to_qty(value) - Convert an int, float, str or Decimal into a Decimal quantity.
+- ledger_rules.check_kind(kind) - Public function check_kind of the ledger_rules module.
+- ledger_rules.signed_qty(kind, qty) - Return ``qty`` with the sign this kind of movement applies to stock.
+- ledger_rules.would_go_negative(balance, delta) - Public function would_go_negative of the ledger_rules module.
+- ledger_rules.format_qty(qty) - Plain decimal text without trailing zeros, e.g. ``2.5`` or ``3``.
+- ledger_rules.differences(book, counted) - SKUs whose counted quantity differs from the book balance.
+- picklist.parse_location(text) - Split "B-12-3" into ("B", 12, 3): aisle letters, shelf number, level digit.
+- picklist.is_count(n) - Public function is_count of the picklist module.
+- picklist.validate_line(line) - Raise PicklistError unless sku is non-empty text and qty is an int >= 1.
+- picklist.validate_bin(b) - Raise PicklistError unless location parses and qty is an int >= 0.
+- picklist.allocate(lines, bins) - Decide which bins supply the demand in ``lines``.
+- picklist.route(picks) - Order picks for a serpentine walk through the aisles.
+- pricing.round_money(value) - Round to cents, halves away from zero.
+- pricing.tier_multiplier(qty) - Price multiplier for buying ``qty`` units; qty must be positive.
+- pricing.unit_price(base, qty) - Price of one unit after the quantity tier is applied.
+- pricing.apply_discount(amount, pct) - Take ``pct`` percent off ``amount``; the percentage is capped at MAX_DISCOUNT_PCT.
+- pricing.line_total(base, qty, coupon_pct) - Total for a line: tier price times qty, rounded, then the coupon.
+- pricing.shipping_fee(order_total) - Shipping: nothing on an empty order, 7.99 under 50, 4.99 from 50, free from 100.
+- registry.resolve(name) - Return the callable registered under ``name``.
+- reports.stock_report(inventory, availability, start, end) - Public function stock_report of the reports module.
+- reports.report_ttl() - Public function report_ttl of the reports module.
+- restock.demand_over(weekly_demand, days) - Units needed over `days` days, rounded UP to a whole unit.
+- restock.reorder_point(weekly_demand, lead_days, safety_days) - Stock level at which a new order must go out:.
+- restock.target_level(weekly_demand, lead_days, safety_days, review_days) - Order-up-to level: demand over lead + safety + review days.
+- restock.should_reorder(on_hand, on_order, rop) - True when the stock position (on hand + on order) is at or below the.
+- restock.order_quantity(on_hand, on_order, target, pack_size, min_order, max_order) - How many units to order to get from the stock position up to `target`.
+- restock.days_of_cover(on_hand, weekly_demand) - Whole days the stock lasts (rounded down); None when nothing sells.
+- restock.plan(items) - Build a purchase list from dicts with keys sku, on_hand, on_order,.
+- returns_rules.money(value) - Round a Decimal amount to whole cents, halves going up.
+- returns_rules.line_key(order_id, line) - Identity of one order line, used to count how much of it came back.
+- returns_rules.check_reason(reason) - Public function check_reason of the returns_rules module.
+- returns_rules.window_open(order_date, today, days) - True while ``today`` is no later than ``days`` after the order date.
+- returns_rules.find_line(order, line_no) - Public function find_line of the returns_rules module.
+- returns_rules.remaining(order, returned) - Units still returnable per line: ``{line_no: qty}``.
+- returns_rules.refund_for_line(line, qty, reason) - Refund for ``qty`` units of a line: goods value minus restocking fee.
+- serializers.reservation_to_dict(res) - Public function reservation_to_dict of the serializers module.
+- serializers.reservation_from_dict(data) - Public function reservation_from_dict of the serializers module.
+- serializers.snapshot(service) - Return a JSON string describing every reservation in the service.
+- shipping.parcel_weight_g(items) - Total weight of (weight_g, qty) pairs.
+- shipping.volumetric_g(length_cm, width_cm, height_cm) - Volumetric weight: volume / 5, rounded up to a whole gram.
+- shipping.billable_g(actual_g, dims) - Weight we charge for: the larger of actual and volumetric weight,.
+- shipping.rate_cents(billable, zone) - Base rate: the zone price covers the first 500 g, then every further.
+- shipping.is_free(subtotal_cents, zone) - Free shipping when the goods subtotal reaches the zone threshold.
+- shipping.express_surcharge(rate) - 25 % of the base rate, rounded half up, but at least 150 cents.
+- shipping.quote(items, dims, zone, subtotal_cents, express) - Public function quote of the shipping module.
+- stocktake.parse_count_line(line) - Parse "SKU,LOCATION,QTY" or "SKU,LOCATION,QTY,R" (R marks a recount).
+- stocktake.check_qty(value, what) - Return ``value`` if it is an int >= 0, else raise StocktakeError.
+- stocktake.percent_of(diff, expected) - diff as a percent of expected, to one decimal, ties away from zero; None if expected is 0.
+- stocktake.merge_counts(counts) - Combine Count records into {(sku, location): qty}.
+- stocktake.reconcile(expected, counted, tolerance_pct) - Compare expected per-sku stock with merged counts; return Variance rows.
+- suppliers.parse_breaks(text) - Parse "1:500,10:450" into a tuple of PriceBreak sorted by min_qty.
+- suppliers.parse_offer(line) - Parse "ACME|W-1|1:500,10:450|moq=10|lead=5|rebate_bp=250" into an Offer.
+- suppliers.unit_price(offer, qty) - Unit price in cents that ``offer`` charges for ``qty`` units.
+- suppliers.best_offer(offers, sku, qty) - Choose the cheapest eligible offer for ``qty`` units of ``sku``.
+- tax.rate_bp(category) - Basis points for a category; unknown categories raise ValueError.
+- tax.div_round(numerator, denominator) - Integer division rounded half away from zero.  Denominator > 0.
+- tax.tax_on(net_cents, category) - Tax charged on a net amount (may be negative).
+- tax.split_gross(gross_cents, category) - Split a tax-inclusive amount into (net, tax).
+- tax.apply_discount(net_cents, discount_bp) - Reduce a net amount by discount_bp (0..10000 inclusive).
+- tax.invoice_totals(lines, discount_bp, export) - Totals for (net_cents, category) lines.
+- tax.cash_round(cents) - Round an amount to the nearest 5 cents for cash payment.
+- tax.effective_rate_bp(net_cents, tax_cents) - Observed tax rate in basis points, rounded half away from zero.
+- ttl.compute_ttl(base, hits, cap) - Return how long (seconds) an entry should live.
+- units.canonical_unit(name) - Lower-case a unit name, resolve aliases, reject unknown units.
+- units.dimension(unit) - Public function dimension of the units module.
+- units.convert(value, from_unit, to_unit, places) - Convert between two units of the same dimension.
+- units.parse_quantity(text) - Parse "12.5 kg", "3lb", "1,5 l" into (Decimal, canonical_unit).
+- units.split_pounds_ounces(value, from_unit) - Express a mass as whole pounds and whole ounces, e.g. 3.25 lb -> (3, 4).
+- units.format_quantity(value, unit, places) - Render like "12.50 kg" using canonical unit names.
